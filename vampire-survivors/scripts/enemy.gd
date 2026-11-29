@@ -15,6 +15,7 @@ var xp: PackedScene = load("res://scenes/xp.tscn")
 var direction: Vector2
 var damage: float
 var health: float
+var is_dead: bool = false
 
 var is_boss: bool = false:
 	set(value):
@@ -46,9 +47,12 @@ func _physics_process(delta):
 	move_and_slide()
 	
 func take_damage(amount):
+	if is_dead:
+		return
 	health -= amount
 	
 	if health <= 0:
+		is_dead = true
 		die()
 	
 func die() -> void:
