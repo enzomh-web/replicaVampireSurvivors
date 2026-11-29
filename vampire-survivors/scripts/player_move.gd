@@ -15,8 +15,8 @@ signal level_changed(new_level: int)
 	set(value):
 		health = clampf(value, 0.0, max_health)
 		health_changed.emit(health, max_health)
-		
 @export var is_invincible: bool = false
+var is_dead: bool = false
 
 @export_category("Level")
 @export var required_xp: float = 100:
@@ -31,7 +31,6 @@ signal level_changed(new_level: int)
 	set(value):
 		level = value
 		level_changed.emit(level)
-
 
 @onready var sprite : Sprite2D = $Sprite
 @onready var anim_player : AnimationPlayer = $AnimationPlayer
@@ -54,11 +53,13 @@ func _physics_process(delta):
 	_update_animation()
 
 func take_damage(amount):
-	if not is_invincible:
-		health -= amount
+	if is_dead or is_invincible:
+		return
 		
-		if health <= 0:
-			die()
+	health -= amount
+		
+	if health <= 0:
+		die()
 			
 func add_xp(amount: float):
 	xp += amount
@@ -68,6 +69,10 @@ func add_xp(amount: float):
 		level += 1
 
 func die() -> void:
+	if is_dead:
+		return
+		
+	is_dead = true
 	get_tree().call_deferred("reload_current_scene")
 	
 func _on_damage_body_entered(body: Node2D) -> void:
@@ -75,8 +80,9 @@ func _on_damage_body_entered(body: Node2D) -> void:
 		take_damage(body.damage)
 
 func _on_timer_timeout() -> void:
-	%Collision.set_deferred("disabled", true)
-	%Collision.set_deferred("disabled", false)
+	for body in %Damage.get_overlapping_bodies():
+		if "damage" in body:
+			take_damage(body.damage)
 
 func _update_animation() -> void:
 	var is_moving_x : bool = (char_direction.x != 0)
