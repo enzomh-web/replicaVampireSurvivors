@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Enemy" format=3 uid="uid://b6xqpjq8w6u7f"]
 
 [ext_resource type="Script" uid="uid://c2qwbf3yv8f81" path="res://resources/resources_scripts/EnemyType.gd" id="1_15l5f"]
-[ext_resource type="SpriteFrames" uid="uid://gj538yqxweqj" path="res://resources/sprite_frames/gaivota_normal_anim.tres" id="2_x3wam"]
+[ext_resource type="SpriteFrames" uid="uid://gj538yqxweqj" path="res://resources/sprite_frames/enemies/gaivota_normal_anim.tres" id="2_x3wam"]
 
 [resource]
 script = ExtResource("1_15l5f")

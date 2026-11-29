@@ -79,7 +79,8 @@ layout_mode = 2
 size_flags_vertical = 4
 show_percentage = false
 
-[node name="ProgressBar2" type="ProgressBar" parent="InGameHUD/Control/MarginContainer/CharStats/VBoxContainer" unique_id=2082737111]
+[node name="XPBar" type="ProgressBar" parent="InGameHUD/Control/MarginContainer/CharStats/VBoxContainer" unique_id=2082737111]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
 size_flags_vertical = 4

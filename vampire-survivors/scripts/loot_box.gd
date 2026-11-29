@@ -10,7 +10,6 @@ var was_collected : bool = false
 func _ready() -> void:
 	$Texture.play("default")
 	
-
 func _on_body_entered(body: Node2D) -> void:
 	if not body.is_in_group("Player"):
 		return

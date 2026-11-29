@@ -8,13 +8,13 @@ extends CharacterBody2D
 @export_category("Referencias")
 @export var player_reference: CharacterBody2D
 var loot_box: PackedScene = load("res://scenes/loot_box.tscn")
+var xp: PackedScene = load("res://scenes/xp.tscn")
 
 @onready var texture: AnimatedSprite2D = $Texture
 
 var direction: Vector2
 var damage: float
 var health: float
-
 
 var is_boss: bool = false:
 	set(value):
@@ -54,7 +54,9 @@ func take_damage(amount):
 func die() -> void:
 	if is_boss:
 		spawn_loot_box()
-		
+	
+	spawn_xp()
+	
 	queue_free()
 
 func spawn_loot_box() -> void:
@@ -62,3 +64,10 @@ func spawn_loot_box() -> void:
 		var box_instance = loot_box.instantiate()
 		get_parent().call_deferred("add_child", box_instance)
 		box_instance.global_position = global_position
+		
+func spawn_xp() -> void:
+	if xp:
+		var xp_instance = xp.instantiate()
+		get_parent().call_deferred("add_child", xp_instance)
+		xp_instance.global_position = global_position
+		

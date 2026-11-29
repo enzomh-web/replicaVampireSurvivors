@@ -1,0 +1,25 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://b73y10rba432a"]
+
+[ext_resource type="Texture2D" uid="uid://bqklepxxs7ckr" path="res://assets/xp/Pepsi-Sheet.png" id="1_o1ay7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ewkmd"]
+atlas = ExtResource("1_o1ay7")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0r5e1"]
+atlas = ExtResource("1_o1ay7")
+region = Rect2(16, 0, 16, 16)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ewkmd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0r5e1")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 3.0
+}]
