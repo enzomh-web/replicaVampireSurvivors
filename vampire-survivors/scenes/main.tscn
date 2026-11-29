@@ -17,6 +17,7 @@ player = NodePath("../Player")
 [node name="Player" parent="." unique_id=1059513943 groups=["Player"] instance=ExtResource("1_o5qli")]
 position = Vector2(480, 270)
 motion_mode = 1
+is_invincible = true
 
 [node name="TileMap" type="Node2D" parent="." unique_id=18072869]
 
@@ -30,9 +31,10 @@ z_index = -1
 tile_map_data = PackedByteArray("AAD//wkAAAAAAAAAAAASAP7/AAACAAAAAAALAP3/AAADAAAAAAD///7/AAABAAAAAAA=")
 tile_set = ExtResource("4_jyhfs")
 
-[node name="InGameHUD" type="CanvasLayer" parent="." unique_id=1627323621 node_paths=PackedStringArray("player")]
+[node name="InGameHUD" type="CanvasLayer" parent="." unique_id=1627323621 node_paths=PackedStringArray("player", "spawner")]
 script = ExtResource("5_tbgi4")
 player = NodePath("../Player")
+spawner = NodePath("../Spawner")
 
 [node name="Control" type="Control" parent="InGameHUD" unique_id=435619516]
 layout_mode = 3
@@ -61,6 +63,7 @@ size_flags_horizontal = 0
 size_flags_vertical = 0
 
 [node name="TextureRect" type="TextureRect" parent="InGameHUD/Control/MarginContainer/CharStats" unique_id=1543718674]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
@@ -85,3 +88,37 @@ custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
 size_flags_vertical = 4
 show_percentage = false
+
+[node name="Level" type="Label" parent="InGameHUD/Control/MarginContainer/CharStats/VBoxContainer/XPBar" unique_id=1704497805]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -11.5
+offset_bottom = 11.5
+grow_horizontal = 0
+grow_vertical = 2
+text = "Lvl X"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="InGameHUD/Control/MarginContainer" unique_id=1519829366]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+
+[node name="Minute" type="Label" parent="InGameHUD/Control/MarginContainer/HBoxContainer" unique_id=299024339]
+unique_name_in_owner = true
+layout_mode = 2
+text = "00"
+
+[node name="Separator" type="Label" parent="InGameHUD/Control/MarginContainer/HBoxContainer" unique_id=302911575]
+layout_mode = 2
+text = ":"
+
+[node name="Second" type="Label" parent="InGameHUD/Control/MarginContainer/HBoxContainer" unique_id=1316370412]
+unique_name_in_owner = true
+layout_mode = 2
+text = "00"

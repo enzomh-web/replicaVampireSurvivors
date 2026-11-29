@@ -1,5 +1,7 @@
 extends Node2D
 
+signal time_changed(new_minute: int, new_second: int)
+
 @export_category("Referencias")
 @export var player: CharacterBody2D
 @export var enemy: PackedScene
@@ -17,21 +19,15 @@ var boss_spawned: bool = false
 
 @onready var density_timer : Timer = %DensityTimer
 
-var minute: int:
-	set(value):
-		minute = value
-		if minute <= 9:
-			%Minute.text = "0" + str(value)
-		else:
-			%Minute.text = str(value)
+var minute: int = 0
 
-var second: int:
+var second: int = 0:
 	set(value):
 		second = value
 		if second >= 60:
-			second -= 60
+			second = 0
 			minute += 1
-		%Second.text = str(second).lpad(2, '0')
+		time_changed.emit(minute, second)
 
 
 func _ready() -> void:

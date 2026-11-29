@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 signal health_changed(current: float, max_value: float)
 signal xp_changed(current: float, required: float)
+signal level_changed(new_level: int)
 
 @export_category("Movimentacao")
 @export var move_speed : float
@@ -14,18 +15,24 @@ signal xp_changed(current: float, required: float)
 	set(value):
 		health = clampf(value, 0.0, max_health)
 		health_changed.emit(health, max_health)
-@export var required_xp: float = 100
-@export var xp: float = 0:
-		set(value):
-			xp = clampf(value, 0.0, required_xp)
-			xp_changed.emit(xp, required_xp)
 		
 @export var is_invincible: bool = false
+
+@export_category("Level")
+@export var required_xp: float = 100
+@export var xp: float = 0:
+	set(value):
+		xp = clampf(value, 0.0, required_xp)
+		xp_changed.emit(xp, required_xp)
+@export var level: int = 1:
+	set(value):
+		level = value
+		level_changed.emit(level)
+
 
 @onready var sprite : Sprite2D = $Sprite
 @onready var anim_player : AnimationPlayer = $AnimationPlayer
 
-var level : int = 1
 var char_direction : Vector2
 var last_char_direction : Vector2
 
