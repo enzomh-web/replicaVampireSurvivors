@@ -19,10 +19,13 @@ signal level_changed(new_level: int)
 @export var is_invincible: bool = false
 
 @export_category("Level")
-@export var required_xp: float = 100
+@export var required_xp: float = 100:
+	set(value):
+		required_xp = value
+		xp_changed.emit(xp, required_xp)
 @export var xp: float = 0:
 	set(value):
-		xp = clampf(value, 0.0, required_xp)
+		xp = maxf(value, 0.0)
 		xp_changed.emit(xp, required_xp)
 @export var level: int = 1:
 	set(value):
@@ -57,15 +60,12 @@ func take_damage(amount):
 		if health <= 0:
 			die()
 			
-func level_up():
-	if xp < required_xp:
-		return
-		
-	xp -= required_xp
-	required_xp *= 1.5
-	
-	level += 1
-	
+func add_xp(amount: float):
+	xp += amount
+	while xp >= required_xp:
+		xp -= required_xp
+		required_xp *= 1.5
+		level += 1
 
 func die() -> void:
 	get_tree().call_deferred("reload_current_scene")

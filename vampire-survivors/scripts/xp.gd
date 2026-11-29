@@ -1,5 +1,6 @@
 extends Area2D
 
+@export var xp_amount: float = 10
 var was_collected : bool = false
 
 func _ready() -> void:
@@ -23,11 +24,8 @@ func collect(player: Node2D) -> void:
 	apply_effect(player)
 
 func apply_effect(player: Node2D):
-	player.xp += 10
+	player.add_xp(xp_amount)
 	
-	if player.xp >= player.required_xp:
-		player.level_up()
-		
 	die()
 	
 func die() -> void:
