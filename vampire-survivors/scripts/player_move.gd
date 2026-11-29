@@ -1,15 +1,19 @@
 extends CharacterBody2D
 
+signal health_changed(current: float, max_value: float)
+
 @export_category("Movimentacao")
 @export var move_speed : float
 @export var friction : float
 @export var acceleration : float
 
 @export_category("Status")
+@export var max_health: float = 100
 @export var health: float = 100:
 	set(value):
-		health = value
-		%Health.value = value
+		health = clampf(value, 0.0, max_health)
+		health_changed.emit(health, max_health)
+		
 @export var is_invincible: bool = false
 
 @onready var sprite : Sprite2D = $Sprite

@@ -42,4 +42,5 @@ animations = [{
 [resource]
 script = ExtResource("1_xion2")
 sprite_frames = SubResource("SpriteFrames_c85iy")
+damage = 5.0
 metadata/_custom_type_script = "uid://c2qwbf3yv8f81"
