@@ -10,6 +10,7 @@ collision_mask = 2
 script = ExtResource("1_7p1mj")
 move_speed = 75.0
 acceleration = 90.0
+xp_drop_chance = 0.25
 
 [node name="Texture" type="AnimatedSprite2D" parent="." unique_id=1781467696]
 

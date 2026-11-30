@@ -1,6 +1,6 @@
 extends Collectible
 
-@export var xp_amount: float = 10
+@export var xp: XP
 
 func apply_effect(player: Node2D):
-	player.add_xp(xp_amount)
+	player.add_xp(xp.amount)

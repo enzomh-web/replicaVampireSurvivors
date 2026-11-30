@@ -10,6 +10,9 @@ extends CharacterBody2D
 var loot_box: PackedScene = load("res://scenes/loot_box.tscn")
 var xp: PackedScene = load("res://scenes/xp.tscn")
 
+@export_category("XP")
+@export_range(0.0, 1.0) var xp_drop_chance: float = 0.5
+
 @onready var texture: AnimatedSprite2D = $Texture
 
 var direction: Vector2
@@ -58,8 +61,9 @@ func take_damage(amount):
 func die() -> void:
 	if is_boss:
 		spawn_loot_box()
-	
-	spawn_xp()
+		
+	if randf() <= xp_drop_chance:
+		spawn_xp()
 	
 	queue_free()
 
