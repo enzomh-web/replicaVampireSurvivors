@@ -1,9 +1,13 @@
 class_name Collectible
 extends Area2D
 
+@export_category("Data")
+@export var data: CollectibleData
+
 var was_collected: bool = false
 
 func _ready() -> void:
+	$Texture.sprite_frames = data.texture
 	$Texture.play("default")
 
 func _on_body_entered(body: Node2D) -> void:

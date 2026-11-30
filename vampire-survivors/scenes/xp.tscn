@@ -9,7 +9,7 @@ size = Vector2(15, 16)
 
 [node name="Area2D" type="Area2D" unique_id=298369446]
 script = ExtResource("1_8cwu2")
-xp = ExtResource("2_qp56h")
+data = ExtResource("2_qp56h")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1485474353]
 shape = SubResource("RectangleShape2D_5yk5c")

@@ -1,11 +1,11 @@
-[gd_resource type="Resource" script_class="XP" format=3 uid="uid://bm4vxejp6anmy"]
+[gd_resource type="Resource" script_class="XPType" format=3 uid="uid://bm4vxejp6anmy"]
 
 [ext_resource type="Script" uid="uid://e1u57locat2w" path="res://resources/resources_scripts/XPType.gd" id="1_ibe6k"]
 [ext_resource type="SpriteFrames" uid="uid://b73y10rba432a" path="res://resources/sprite_frames/xp/pepsi_anim.tres" id="2_n7f8c"]
 
 [resource]
 script = ExtResource("1_ibe6k")
+amount = 10.0
 name = "Pepsi"
 texture = ExtResource("2_n7f8c")
-amount = 10.0
 metadata/_custom_type_script = "uid://e1u57locat2w"

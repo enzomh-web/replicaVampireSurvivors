@@ -1,11 +1,11 @@
-[gd_resource type="Resource" script_class="XP" format=3 uid="uid://dp5e626725acq"]
+[gd_resource type="Resource" script_class="XPType" format=3 uid="uid://dp5e626725acq"]
 
 [ext_resource type="Script" uid="uid://e1u57locat2w" path="res://resources/resources_scripts/XPType.gd" id="1_77032"]
 [ext_resource type="SpriteFrames" uid="uid://cesk4pqmdh26t" path="res://resources/sprite_frames/xp/coke_anim.tres" id="2_clt4h"]
 
 [resource]
 script = ExtResource("1_77032")
+amount = 5.0
 name = "Coke"
 texture = ExtResource("2_clt4h")
-amount = 5.0
 metadata/_custom_type_script = "uid://e1u57locat2w"

@@ -1,6 +1,4 @@
-extends Resource
-class_name XP
+class_name XPType
+extends CollectibleData
 
-@export var name: String
-@export var texture: SpriteFrames
 @export var amount: float
