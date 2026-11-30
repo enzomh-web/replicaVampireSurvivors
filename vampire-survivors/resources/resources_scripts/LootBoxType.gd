@@ -1,0 +1,2 @@
+extends CollectibleData
+class_name LootBoxType

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="LootBoxType" format=3 uid="uid://bw6s4c0eoimrr"]
+
+[ext_resource type="Script" uid="uid://fnr8ubbtg4im" path="res://resources/resources_scripts/LootBoxType.gd" id="1_uijbq"]
+[ext_resource type="SpriteFrames" uid="uid://df7si8jv3awni" path="res://resources/sprite_frames/lootbox/fruta.tres" id="2_64mjr"]
+
+[resource]
+script = ExtResource("1_uijbq")
+name = "Havai"
+texture = ExtResource("2_64mjr")
+metadata/_custom_type_script = "uid://fnr8ubbtg4im"
