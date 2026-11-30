@@ -1,12 +1,14 @@
 [gd_resource type="Resource" script_class="Enemy" format=3 uid="uid://b6xqpjq8w6u7f"]
 
 [ext_resource type="Script" uid="uid://c2qwbf3yv8f81" path="res://resources/resources_scripts/EnemyType.gd" id="1_15l5f"]
-[ext_resource type="SpriteFrames" uid="uid://gj538yqxweqj" path="res://resources/sprite_frames/enemies/gaivota_normal_anim.tres" id="2_x3wam"]
+[ext_resource type="SpriteFrames" uid="uid://ce3rjt242d86x" path="res://resources/sprite_frames/enemies/peixe_esqueleto_anim.tres" id="2_15l5f"]
 
 [resource]
 script = ExtResource("1_15l5f")
 name = "Gaivota Normal"
-sprite_frames = ExtResource("2_x3wam")
-health = 5.0
+sprite_frames = ExtResource("2_15l5f")
+health = 70.0
 damage = 6.0
+is_boss = true
+boss_outline_color = Color(1, 0, 0, 1)
 metadata/_custom_type_script = "uid://c2qwbf3yv8f81"

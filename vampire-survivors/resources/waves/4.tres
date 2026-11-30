@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Wave" format=3 uid="uid://dxn3deop0ft4l"]
+
+[ext_resource type="Script" uid="uid://bjlikx6i2gynh" path="res://resources/resources_scripts/WaveData.gd" id="1_uh57i"]
+[ext_resource type="Script" uid="uid://c2qwbf3yv8f81" path="res://resources/resources_scripts/EnemyType.gd" id="2_12t0d"]
+[ext_resource type="Resource" uid="uid://reabu8dddhir" path="res://resources/enemies/PeixeNormal.tres" id="3_ab5us"]
+[ext_resource type="Resource" uid="uid://brswcusuidrfk" path="res://resources/enemies/GaivotaNormal.tres" id="4_n8u36"]
+
+[resource]
+script = ExtResource("1_uh57i")
+wave_enemies = Array[ExtResource("2_12t0d")]([ExtResource("3_ab5us"), ExtResource("4_n8u36")])
+proportion = Array[float]([0.8, 0.2])
+density = 1.51
+metadata/_custom_type_script = "uid://bjlikx6i2gynh"

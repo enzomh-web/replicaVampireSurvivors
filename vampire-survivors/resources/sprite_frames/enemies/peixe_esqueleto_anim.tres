@@ -1,0 +1,25 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://ce3rjt242d86x"]
+
+[ext_resource type="Texture2D" uid="uid://dvspc3eip2dqo" path="res://assets/enemies/PeixeEsqueleto_Sheet.png" id="1_t5fd6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bg8s3"]
+atlas = ExtResource("1_t5fd6")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v3nq5"]
+atlas = ExtResource("1_t5fd6")
+region = Rect2(64, 0, 64, 64)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bg8s3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v3nq5")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Wave" format=3 uid="uid://c33l20u1sun82"]
+
+[ext_resource type="Script" uid="uid://bjlikx6i2gynh" path="res://resources/resources_scripts/WaveData.gd" id="1_qoa86"]
+[ext_resource type="Script" uid="uid://c2qwbf3yv8f81" path="res://resources/resources_scripts/EnemyType.gd" id="2_501lk"]
+[ext_resource type="Resource" uid="uid://e4rqh3qj2vii" path="res://resources/enemies/AguaViva.tres" id="4_501lk"]
+[ext_resource type="Resource" uid="uid://b5cv1ufqr0hof" path="res://resources/enemies/PeixeSutia.tres" id="4_fv715"]
+[ext_resource type="Resource" uid="uid://bai6u7kj7iuoj" path="res://resources/enemies/AguaHippie.tres" id="5_te5il"]
+
+[resource]
+script = ExtResource("1_qoa86")
+wave_enemies = Array[ExtResource("2_501lk")]([ExtResource("4_fv715"), ExtResource("4_501lk"), ExtResource("5_te5il")])
+proportion = Array[float]([0.2, 0.5, 0.3])
+density = 1.01
+metadata/_custom_type_script = "uid://bjlikx6i2gynh"

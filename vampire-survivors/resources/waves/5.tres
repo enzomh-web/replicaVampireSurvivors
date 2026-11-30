@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Wave" format=3 uid="uid://bbuc0sekfo73w"]
+
+[ext_resource type="Resource" uid="uid://cbvngs1ioflyd" path="res://resources/enemies/bosses/Patolino.tres" id="1_fvamm"]
+[ext_resource type="Script" uid="uid://bjlikx6i2gynh" path="res://resources/resources_scripts/WaveData.gd" id="1_v8td5"]
+[ext_resource type="Script" uid="uid://c2qwbf3yv8f81" path="res://resources/resources_scripts/EnemyType.gd" id="2_fvamm"]
+[ext_resource type="Resource" uid="uid://reabu8dddhir" path="res://resources/enemies/PeixeNormal.tres" id="3_p15aj"]
+[ext_resource type="Resource" uid="uid://brswcusuidrfk" path="res://resources/enemies/GaivotaNormal.tres" id="4_7xm85"]
+
+[resource]
+script = ExtResource("1_v8td5")
+wave_enemies = Array[ExtResource("2_fvamm")]([ExtResource("3_p15aj"), ExtResource("4_7xm85")])
+proportion = Array[float]([0.8, 0.2])
+density = 1.51
+boss = ExtResource("1_fvamm")
+boss_apparition = 10
+metadata/_custom_type_script = "uid://bjlikx6i2gynh"

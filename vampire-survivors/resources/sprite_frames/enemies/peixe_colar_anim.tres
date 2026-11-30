@@ -1,23 +1,23 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://cj813vsl4lt3u"]
 
-[ext_resource type="Texture2D" uid="uid://cw4jdovqf27ru" path="res://assets/enemies/PeixeColar_Sheet.png" id="1_ix1o1"]
+[ext_resource type="Texture2D" uid="uid://dvspc3eip2dqo" path="res://assets/enemies/PeixeEsqueleto_Sheet.png" id="1_817uf"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ix1o1"]
-atlas = ExtResource("1_ix1o1")
+[sub_resource type="AtlasTexture" id="AtlasTexture_h2sm0"]
+atlas = ExtResource("1_817uf")
 region = Rect2(0, 0, 64, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_gwe2e"]
-atlas = ExtResource("1_ix1o1")
+[sub_resource type="AtlasTexture" id="AtlasTexture_nx4wj"]
+atlas = ExtResource("1_817uf")
 region = Rect2(64, 0, 64, 64)
 
 [resource]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ix1o1")
+"texture": SubResource("AtlasTexture_h2sm0")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_gwe2e")
+"texture": SubResource("AtlasTexture_nx4wj")
 }],
 "loop": 1,
 "name": &"default",
