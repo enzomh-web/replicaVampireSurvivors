@@ -2,16 +2,10 @@ extends CharacterBody2D
 
 @export_category("Movimentacao")
 @export var move_speed: float
-#@export var friction: float
 @export var acceleration: float
 
 @export_category("Referencias")
 @export var player_reference: CharacterBody2D
-var loot_box: PackedScene = load("res://scenes/loot_box.tscn")
-var xp: PackedScene = load("res://scenes/xp.tscn")
-
-@export_category("XP")
-@export_range(0.0, 1.0) var xp_drop_chance: float = 0.5
 
 @onready var texture: AnimatedSprite2D = $Texture
 
@@ -59,23 +53,6 @@ func take_damage(amount):
 		die()
 	
 func die() -> void:
-	if is_boss:
-		spawn_loot_box()
-		
-	if randf() <= xp_drop_chance:
-		spawn_xp()
+	Events.enemy_die.emit(global_position, is_boss)
 	
 	queue_free()
-
-func spawn_loot_box() -> void:
-	if loot_box:
-		var box_instance = loot_box.instantiate()
-		get_parent().call_deferred("add_child", box_instance)
-		box_instance.global_position = global_position
-		
-func spawn_xp() -> void:
-	if xp:
-		var xp_instance = xp.instantiate()
-		get_parent().call_deferred("add_child", xp_instance)
-		xp_instance.global_position = global_position
-		

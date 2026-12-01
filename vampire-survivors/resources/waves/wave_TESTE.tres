@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Wave" format=3 uid="uid://b8qgauc50tnjk"]
+
+[ext_resource type="Resource" uid="uid://cbvngs1ioflyd" path="res://resources/enemies/bosses/Patolino.tres" id="1_rgtfa"]
+[ext_resource type="Script" uid="uid://bjlikx6i2gynh" path="res://resources/resources_scripts/WaveData.gd" id="1_ywjt1"]
+[ext_resource type="Script" uid="uid://c2qwbf3yv8f81" path="res://resources/resources_scripts/EnemyType.gd" id="2_qtd7b"]
+[ext_resource type="Resource" uid="uid://bai6u7kj7iuoj" path="res://resources/enemies/AguaHippie.tres" id="4_jfr2q"]
+
+[resource]
+script = ExtResource("1_ywjt1")
+wave_enemies = Array[ExtResource("2_qtd7b")]([ExtResource("4_jfr2q")])
+proportion = Array[float]([1.0])
+density = 0.51
+boss = ExtResource("1_rgtfa")
+boss_apparition = 5
+metadata/_custom_type_script = "uid://bjlikx6i2gynh"

@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dl46aolma5ewg"]
 
 [ext_resource type="Script" uid="uid://bxd8ihhx4tjot" path="res://scripts/xp.gd" id="1_8cwu2"]
-[ext_resource type="SpriteFrames" uid="uid://cesk4pqmdh26t" path="res://resources/sprite_frames/xp/coke_anim.tres" id="1_xi7dx"]
 [ext_resource type="Resource" uid="uid://bm4vxejp6anmy" path="res://resources/xp/xp_pepsi.tres" id="2_qp56h"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5yk5c"]
@@ -15,7 +14,6 @@ data = ExtResource("2_qp56h")
 shape = SubResource("RectangleShape2D_5yk5c")
 
 [node name="Texture" type="AnimatedSprite2D" parent="." unique_id=221995950]
-sprite_frames = ExtResource("1_xi7dx")
 frame_progress = 0.7815778
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

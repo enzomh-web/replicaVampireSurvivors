@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c8gutuxkis3hj"]
+
+[ext_resource type="Script" uid="uid://cpswwmgarwxeq" path="res://scripts/collectible_manager.gd" id="1_3ucko"]
+[ext_resource type="PackedScene" uid="uid://dl46aolma5ewg" path="res://scenes/xp.tscn" id="2_7twx4"]
+[ext_resource type="Script" uid="uid://e1u57locat2w" path="res://resources/resources_scripts/XPType.gd" id="3_dy6g0"]
+[ext_resource type="Resource" uid="uid://dp5e626725acq" path="res://resources/xp/xp_coke.tres" id="4_cqtos"]
+[ext_resource type="Resource" uid="uid://bm4vxejp6anmy" path="res://resources/xp/xp_pepsi.tres" id="5_n7fd2"]
+[ext_resource type="PackedScene" uid="uid://bsrs0tdy4878y" path="res://scenes/loot_box.tscn" id="6_obkkh"]
+[ext_resource type="Script" uid="uid://fnr8ubbtg4im" path="res://resources/resources_scripts/LootBoxType.gd" id="7_fp6dy"]
+[ext_resource type="Resource" uid="uid://bw6s4c0eoimrr" path="res://resources/lootbox/hawaii.tres" id="8_lcveh"]
+
+[node name="CollectibleManager" type="Node2D" unique_id=1724226324]
+script = ExtResource("1_3ucko")
+xp_scene = ExtResource("2_7twx4")
+xp_types = Array[ExtResource("3_dy6g0")]([ExtResource("4_cqtos"), ExtResource("5_n7fd2")])
+lootbox_scene = ExtResource("6_obkkh")
+lootbox_types = Array[ExtResource("7_fp6dy")]([ExtResource("8_lcveh")])
