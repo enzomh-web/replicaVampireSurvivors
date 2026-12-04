@@ -6,10 +6,20 @@
 texture = ExtResource("1_cs51m")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-20.603294, -16.369743, 18.909874, -12.982899, 25.119087, 14.676323, -23.990139, 10.725006)
+0:0/0/physics_layer_1/polygon_0/points = PackedVector2Array(-21.16777, -12.982899, 17.78093, -12.982899, 24.554611, 14.676323, -23.990139, 12.982895)
 1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-20.603294, -16.369743, 18.909874, -12.982899, 25.119087, 14.676323, -23.990139, 10.725006)
+1:0/0/physics_layer_1/polygon_0/points = PackedVector2Array(-21.16777, -12.982899, 17.78093, -12.982899, 24.554611, 14.676323, -23.990139, 12.982895)
 2:0/0 = 0
+2:0/0/physics_layer_2/polygon_0/points = PackedVector2Array(-14.394081, -6.2092133, 12.700661, -7.9026337, 17.684006, 2.8676758, -16.409485, 3.8235703)
 3:0/0 = 0
+3:0/0/physics_layer_2/polygon_0/points = PackedVector2Array(-14.394081, -6.2092133, 12.700661, -7.9026337, 24.693882, 5.7353554, -29.154716, 5.7353554)
 
 [resource]
 tile_size = Vector2i(64, 64)
+physics_layer_0/collision_layer = 1
+physics_layer_1/collision_layer = 1
+physics_layer_2/collision_layer = 1
+physics_layer_3/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_emgrk")
