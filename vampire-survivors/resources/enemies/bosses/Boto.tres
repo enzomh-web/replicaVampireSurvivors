@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Enemy" format=3 uid="uid://c65yt41seopog"]
+
+[ext_resource type="Script" uid="uid://c2qwbf3yv8f81" path="res://resources/resources_scripts/EnemyType.gd" id="1_bn8vs"]
+[ext_resource type="SpriteFrames" uid="uid://b34xvsoxnnj17" path="res://resources/sprite_frames/enemies/boto.tres" id="2_bn8vs"]
+
+[resource]
+script = ExtResource("1_bn8vs")
+name = "patolino"
+sprite_frames = ExtResource("2_bn8vs")
+health = 30.0
+damage = 10.0
+is_boss = true
+boss_outline_color = Color(0.9957257, 0, 0.002811606, 1)
+metadata/_custom_type_script = "uid://c2qwbf3yv8f81"

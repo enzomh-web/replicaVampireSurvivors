@@ -8,5 +8,5 @@
 script = ExtResource("1_hvlos")
 wave_enemies = Array[ExtResource("2_2h1pu")]([ExtResource("3_hvxx6")])
 proportion = Array[float]([1.0])
-density = 2.01
+density = 1.01
 metadata/_custom_type_script = "uid://bjlikx6i2gynh"

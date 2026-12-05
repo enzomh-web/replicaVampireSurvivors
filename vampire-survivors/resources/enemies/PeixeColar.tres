@@ -5,7 +5,6 @@
 
 [resource]
 script = ExtResource("1_hsr2i")
-name = "Peixe com Colar"
 sprite_frames = ExtResource("2_q76fw")
 health = 5.0
 damage = 6.0
