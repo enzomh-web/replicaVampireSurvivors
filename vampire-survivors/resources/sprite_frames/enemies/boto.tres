@@ -1,0 +1,25 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://b34xvsoxnnj17"]
+
+[ext_resource type="Texture2D" uid="uid://cnyh4y64wp7qi" path="res://assets/enemies/bosses/Boto_Sheet.png" id="1_e0n64"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e0n64"]
+atlas = ExtResource("1_e0n64")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pi1r3"]
+atlas = ExtResource("1_e0n64")
+region = Rect2(64, 0, 64, 64)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e0n64")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pi1r3")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
