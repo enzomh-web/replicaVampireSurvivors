@@ -292,6 +292,7 @@ script = ExtResource("1_g2els")
 move_speed = 150.0
 friction = 100.0
 acceleration = 300.0
+is_invincible = true
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1425793046]
 texture_filter = 1

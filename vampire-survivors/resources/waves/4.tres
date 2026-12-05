@@ -2,12 +2,13 @@
 
 [ext_resource type="Script" uid="uid://bjlikx6i2gynh" path="res://resources/resources_scripts/WaveData.gd" id="1_uh57i"]
 [ext_resource type="Script" uid="uid://c2qwbf3yv8f81" path="res://resources/resources_scripts/EnemyType.gd" id="2_12t0d"]
-[ext_resource type="Resource" uid="uid://reabu8dddhir" path="res://resources/enemies/PeixeNormal.tres" id="3_ab5us"]
+[ext_resource type="Resource" uid="uid://b5cv1ufqr0hof" path="res://resources/enemies/PeixeSutia.tres" id="4_12t0d"]
 [ext_resource type="Resource" uid="uid://brswcusuidrfk" path="res://resources/enemies/GaivotaNormal.tres" id="4_n8u36"]
+[ext_resource type="Resource" uid="uid://cdxj4x5oc1f4x" path="res://resources/enemies/PeixeColar.tres" id="5_ab5us"]
 
 [resource]
 script = ExtResource("1_uh57i")
-wave_enemies = Array[ExtResource("2_12t0d")]([ExtResource("3_ab5us"), ExtResource("4_n8u36")])
-proportion = Array[float]([0.8, 0.2])
-density = 1.51
+wave_enemies = Array[ExtResource("2_12t0d")]([ExtResource("4_n8u36"), ExtResource("4_12t0d"), ExtResource("5_ab5us")])
+proportion = Array[float]([0.2, 0.4, 0.4])
+density = 0.71
 metadata/_custom_type_script = "uid://bjlikx6i2gynh"
