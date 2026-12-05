@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://btnfbca3684wx"
-path="res://.godot/imported/Stones.png-82a9da6f2bf4e2efe73256d4ab7a80c9.ctex"
+uid="uid://v3i1go4q6xm1"
+path="res://.godot/imported/explosionBall.png-691cf581009eb83f319d01b083a7ad4f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tilemap/Stones.png"
-dest_files=["res://.godot/imported/Stones.png-82a9da6f2bf4e2efe73256d4ab7a80c9.ctex"]
+source_file="res://assets/weapons/explosion/explosionBall.png"
+dest_files=["res://.godot/imported/explosionBall.png-691cf581009eb83f319d01b083a7ad4f.ctex"]
 
 [params]
 

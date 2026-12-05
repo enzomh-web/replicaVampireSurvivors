@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bqklepxxs7ckr"
-path="res://.godot/imported/Pepsi-Sheet.png-2bba424ab9190f81e81bd1275b50a99e.ctex"
+uid="uid://doau6cwdu2k52"
+path="res://.godot/imported/nukeBullet.png-2c1336103ad6d16459143bada9e5644a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/xp/Pepsi-Sheet.png"
-dest_files=["res://.godot/imported/Pepsi-Sheet.png-2bba424ab9190f81e81bd1275b50a99e.ctex"]
+source_file="res://assets/weapons/projectiles/nukeBullet.png"
+dest_files=["res://.godot/imported/nukeBullet.png-2c1336103ad6d16459143bada9e5644a.ctex"]
 
 [params]
 
