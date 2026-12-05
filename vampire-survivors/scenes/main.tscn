@@ -17,10 +17,15 @@
 [ext_resource type="Resource" uid="uid://bt1gaetox5y55" path="res://resources/waves/8.tres" id="10_jscy8"]
 [ext_resource type="Resource" uid="uid://c33l20u1sun82" path="res://resources/waves/9.tres" id="11_pm3ni"]
 [ext_resource type="Resource" uid="uid://bebnn8d0a3lv2" path="res://resources/waves/10.tres" id="12_y6deb"]
+[ext_resource type="PackedScene" uid="uid://bvfiepqergo04" path="res://scenes/item_manager.tscn" id="14_gqmmt"]
 [ext_resource type="PackedScene" uid="uid://c8gutuxkis3hj" path="res://scenes/collectible_manager.tscn" id="17_dp3eg"]
+[ext_resource type="PackedScene" uid="uid://23pf2xhcqra7" path="res://scenes/item_slot.tscn" id="19_0ld40"]
+[ext_resource type="PackedScene" uid="uid://buruo8wforg43" path="res://scenes/temp/temp_level_up_screen.tscn" id="21_yc10j"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_vjo1f"]
 size = Vector2(64, 64)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_567tv"]
 
 [node name="Main" type="Node2D" unique_id=2077153114]
 
@@ -28,9 +33,13 @@ size = Vector2(64, 64)
 player = NodePath("../Player")
 waves = Array[ExtResource("2_tefeu")]([ExtResource("3_muem4"), ExtResource("3_o6xl0"), ExtResource("4_jbj1t"), ExtResource("5_muem4"), ExtResource("6_dp3eg"), ExtResource("7_0ld40"), ExtResource("8_gqmmt"), ExtResource("9_yc10j"), ExtResource("10_jscy8"), ExtResource("11_pm3ni"), ExtResource("12_y6deb")])
 
+[node name="ItemManager" parent="." unique_id=1688436527 node_paths=PackedStringArray("player") instance=ExtResource("14_gqmmt")]
+player = NodePath("../Player")
+
 [node name="Player" parent="." unique_id=1059513943 groups=["Player"] instance=ExtResource("1_o5qli")]
 position = Vector2(480, 270)
 motion_mode = 1
+is_invincible = true
 
 [node name="TileMap" type="Node2D" parent="." unique_id=18072869]
 
@@ -46,6 +55,7 @@ tile_set = ExtResource("4_jyhfs")
 
 [node name="CollectibleManager" parent="." unique_id=1724226324 instance=ExtResource("17_dp3eg")]
 position = Vector2(24, 52)
+xp_drop_chance = 0.75
 
 [node name="InGameHUD" type="CanvasLayer" parent="." unique_id=1627323621 node_paths=PackedStringArray("player", "spawner")]
 script = ExtResource("5_tbgi4")
@@ -120,21 +130,90 @@ grow_horizontal = 0
 grow_vertical = 2
 text = "Lvl X"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="InGameHUD/Control/MarginContainer" unique_id=1519829366]
+[node name="Timer" type="HBoxContainer" parent="InGameHUD/Control/MarginContainer" unique_id=1519829366]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 
-[node name="Minute" type="Label" parent="InGameHUD/Control/MarginContainer/HBoxContainer" unique_id=299024339]
+[node name="Minute" type="Label" parent="InGameHUD/Control/MarginContainer/Timer" unique_id=299024339]
 unique_name_in_owner = true
 layout_mode = 2
 text = "00"
 
-[node name="Separator" type="Label" parent="InGameHUD/Control/MarginContainer/HBoxContainer" unique_id=302911575]
+[node name="Separator" type="Label" parent="InGameHUD/Control/MarginContainer/Timer" unique_id=302911575]
 layout_mode = 2
 text = ":"
 
-[node name="Second" type="Label" parent="InGameHUD/Control/MarginContainer/HBoxContainer" unique_id=1316370412]
+[node name="Second" type="Label" parent="InGameHUD/Control/MarginContainer/Timer" unique_id=1316370412]
 unique_name_in_owner = true
 layout_mode = 2
 text = "00"
+
+[node name="Inventory" type="VBoxContainer" parent="InGameHUD/Control/MarginContainer" unique_id=698699318]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+
+[node name="Label" type="Label" parent="InGameHUD/Control/MarginContainer/Inventory" unique_id=677817708]
+visible = false
+layout_mode = 2
+text = "Armas"
+
+[node name="WeaponInventory" type="HBoxContainer" parent="InGameHUD/Control/MarginContainer/Inventory" unique_id=1815912460]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+
+[node name="ItemSlot" parent="InGameHUD/Control/MarginContainer/Inventory/WeaponInventory" unique_id=1723992776 instance=ExtResource("19_0ld40")]
+layout_mode = 2
+
+[node name="ItemSlot2" parent="InGameHUD/Control/MarginContainer/Inventory/WeaponInventory" unique_id=1651698105 instance=ExtResource("19_0ld40")]
+layout_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="InGameHUD/Control/MarginContainer/Inventory" unique_id=1817102500]
+visible = false
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_567tv")
+
+[node name="Label2" type="Label" parent="InGameHUD/Control/MarginContainer/Inventory" unique_id=331268242]
+layout_mode = 2
+text = "Passivas"
+
+[node name="PassiveInventory" type="HBoxContainer" parent="InGameHUD/Control/MarginContainer/Inventory" unique_id=1565057280]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+
+[node name="ItemSlot" parent="InGameHUD/Control/MarginContainer/Inventory/PassiveInventory" unique_id=790083170 instance=ExtResource("19_0ld40")]
+layout_mode = 2
+
+[node name="ItemSlot2" parent="InGameHUD/Control/MarginContainer/Inventory/PassiveInventory" unique_id=220024715 instance=ExtResource("19_0ld40")]
+layout_mode = 2
+
+[node name="ItemSlot3" parent="InGameHUD/Control/MarginContainer/Inventory/PassiveInventory" unique_id=1258360858 instance=ExtResource("19_0ld40")]
+layout_mode = 2
+
+[node name="LevelUPScreen" type="HBoxContainer" parent="InGameHUD/Control/MarginContainer" unique_id=314830387]
+process_mode = 2
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 8
+
+[node name="LevelUPCard" parent="InGameHUD/Control/MarginContainer/LevelUPScreen" unique_id=615483641 instance=ExtResource("21_yc10j")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="LevelUPCard2" parent="InGameHUD/Control/MarginContainer/LevelUPScreen" unique_id=705019311 instance=ExtResource("21_yc10j")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="LevelUPCard3" parent="InGameHUD/Control/MarginContainer/LevelUPScreen" unique_id=957115555 instance=ExtResource("21_yc10j")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4

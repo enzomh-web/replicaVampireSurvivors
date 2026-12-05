@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="PassiveData" format=3 uid="uid://drv8ge7xmwofi"]
+
+[ext_resource type="Texture2D" uid="uid://bjppugbeor1fe" path="res://assets/passives/Bandaid.png" id="1_awlsq"]
+[ext_resource type="Script" uid="uid://qgehmj8gi6cp" path="res://resources/resources_scripts/ItemLevel.gd" id="2_ufxg6"]
+[ext_resource type="Script" uid="uid://bshms7j0wdgub" path="res://resources/resources_scripts/PassiveData.gd" id="2_yxjc0"]
+[ext_resource type="Script" uid="uid://cge0hy540lxwg" path="res://scripts/passives effects/bandaid.gd" id="3_pxm10"]
+
+[sub_resource type="Resource" id="Resource_aq8bp"]
+script = ExtResource("2_ufxg6")
+params = {
+"duration": 10.0,
+"heal": 30.0,
+"interval": 45.0,
+"vulnerability": 1.0
+}
+description = "de tempos em tempos cura sua vida, porém te deixa vulnerável enquanto cura"
+metadata/_custom_type_script = "uid://qgehmj8gi6cp"
+
+[sub_resource type="Resource" id="Resource_bc3ow"]
+script = ExtResource("2_ufxg6")
+params = {
+"duration": 5.0,
+"heal": 30.0,
+"interval": 45.0,
+"vulnerability": 1.0
+}
+description = "Acelera a cura"
+metadata/_custom_type_script = "uid://qgehmj8gi6cp"
+
+[sub_resource type="Resource" id="Resource_1v1ep"]
+script = ExtResource("2_ufxg6")
+params = {
+"duration": 5.0,
+"heal": 50.0,
+"interval": 45.0,
+"vulnerability": 1.0
+}
+description = "Aumenta a quantidade de cura"
+metadata/_custom_type_script = "uid://qgehmj8gi6cp"
+
+[sub_resource type="Resource" id="Resource_27pnw"]
+script = ExtResource("2_ufxg6")
+params = {
+"duration": 5.0,
+"heal": 50.0,
+"interval": 45.0,
+"vulnerability": 0.5
+}
+description = "Diminui a vulnerabilidade enquanto se cura"
+metadata/_custom_type_script = "uid://qgehmj8gi6cp"
+
+[resource]
+script = ExtResource("2_yxjc0")
+name = "Bandaid"
+icon = ExtResource("1_awlsq")
+levels = Array[ExtResource("2_ufxg6")]([SubResource("Resource_aq8bp"), SubResource("Resource_bc3ow"), SubResource("Resource_1v1ep"), SubResource("Resource_27pnw")])
+own_script = ExtResource("3_pxm10")
+metadata/_custom_type_script = "uid://bshms7j0wdgub"

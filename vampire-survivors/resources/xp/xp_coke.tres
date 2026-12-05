@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_77032")
 amount = 5.0
-weight = 0.1
+weight = 0.75
 name = "Coke"
 texture = ExtResource("2_clt4h")
 metadata/_custom_type_script = "uid://e1u57locat2w"

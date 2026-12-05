@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="PassiveData" format=3 uid="uid://buyo7t5j1eb8u"]
+
+[ext_resource type="Texture2D" uid="uid://dbcwch0sbnakh" path="res://assets/passives/Água de Beber.png" id="1_c0kl8"]
+[ext_resource type="Script" uid="uid://qgehmj8gi6cp" path="res://resources/resources_scripts/ItemLevel.gd" id="2_h2ad2"]
+[ext_resource type="Script" uid="uid://bshms7j0wdgub" path="res://resources/resources_scripts/PassiveData.gd" id="2_nq3cf"]
+
+[sub_resource type="Resource" id="Resource_yc10j"]
+script = ExtResource("2_h2ad2")
+description = "Um homem preparado vale por dois"
+metadata/_custom_type_script = "uid://qgehmj8gi6cp"
+
+[sub_resource type="Resource" id="Resource_nq3cf"]
+script = ExtResource("2_h2ad2")
+description = "A pressa é inimiga da evolução"
+metadata/_custom_type_script = "uid://qgehmj8gi6cp"
+
+[sub_resource type="Resource" id="Resource_jscy8"]
+script = ExtResource("2_h2ad2")
+description = "O casulo da larva está prestes a rachar"
+metadata/_custom_type_script = "uid://qgehmj8gi6cp"
+
+[sub_resource type="Resource" id="Resource_pm3ni"]
+script = ExtResource("2_h2ad2")
+description = "Aumenta em 0% a vida do player"
+metadata/_custom_type_script = "uid://qgehmj8gi6cp"
+
+[resource]
+script = ExtResource("2_nq3cf")
+name = "Água de beber"
+icon = ExtResource("1_c0kl8")
+levels = Array[ExtResource("2_h2ad2")]([SubResource("Resource_yc10j"), SubResource("Resource_nq3cf"), SubResource("Resource_jscy8"), SubResource("Resource_pm3ni")])
+metadata/_custom_type_script = "uid://bshms7j0wdgub"

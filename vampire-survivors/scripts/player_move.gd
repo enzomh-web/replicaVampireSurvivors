@@ -4,6 +4,10 @@ signal health_changed(current: float, max_value: float)
 signal xp_changed(current: float, required: float)
 signal level_changed(new_level: int)
 
+var resistance_mods: Dictionary = {} 
+var vulnerability_mods: Dictionary = {}
+var revive_hook: Callable
+
 @export_category("Movimentacao")
 @export var move_speed : float
 @export var friction : float
@@ -55,9 +59,7 @@ func _physics_process(delta):
 func take_damage(amount):
 	if is_dead or is_invincible:
 		return
-		
-	health -= amount
-		
+	health -= amount * get_damage_taken_multiplier()
 	if health <= 0:
 		die()
 			
@@ -71,7 +73,8 @@ func add_xp(amount: float):
 func die() -> void:
 	if is_dead:
 		return
-		
+	if revive_hook.is_valid() and revive_hook.call():
+		return
 	is_dead = true
 	get_tree().call_deferred("reload_current_scene")
 	
@@ -98,3 +101,16 @@ func _play_anim_safe(anim_name : String) -> void:
 		return
 	if anim_player.current_animation != anim_name:
 		anim_player.play(anim_name)
+
+func set_resistance(source: StringName, value: float) -> void:
+	resistance_mods[source] = value
+
+func set_vulnerability(source: StringName, value: float) -> void:
+	vulnerability_mods[source] = value
+
+func get_damage_taken_multiplier() -> float:
+	var res := 0.0
+	for v in resistance_mods.values(): res += v
+	var vul := 0.0
+	for v in vulnerability_mods.values(): vul += v
+	return (1.0 - clampf(res, 0.0, 0.9)) * (1.0 + vul)

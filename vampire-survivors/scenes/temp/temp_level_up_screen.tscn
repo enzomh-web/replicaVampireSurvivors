@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://buruo8wforg43"]
+
+[ext_resource type="Texture2D" uid="uid://bp2jvmu3gkf6j" path="res://assets/passives/Cooler.png" id="1_hrqgl"]
+[ext_resource type="Script" uid="uid://53solcup4d3f" path="res://scripts/level_up_card.gd" id="1_ksk5s"]
+[ext_resource type="Script" uid="uid://bshms7j0wdgub" path="res://resources/resources_scripts/PassiveData.gd" id="2_aq8bp"]
+[ext_resource type="Resource" uid="uid://drv8ge7xmwofi" path="res://resources/passives/bandaid.tres" id="3_er761"]
+[ext_resource type="Resource" uid="uid://bxpwfi0p0y86a" path="res://resources/passives/placebo.tres" id="4_kbv4l"]
+[ext_resource type="Resource" uid="uid://buyo7t5j1eb8u" path="res://resources/passives/agua_de_beber.tres" id="5_krx2x"]
+[ext_resource type="Resource" uid="uid://vvke6udi17la" path="res://resources/passives/cartao_de_credito.tres" id="6_bc3ow"]
+[ext_resource type="Resource" uid="uid://bypvn01gtrjyo" path="res://resources/passives/buoy.tres" id="7_er761"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5yk5c"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vjo1f"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lbc7f"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6khxu"]
+
+[node name="LevelUPCard" type="PanelContainer" unique_id=615483641]
+custom_minimum_size = Vector2(236, 360)
+custom_maximum_size = Vector2(236, 360)
+offset_right = 236.0
+offset_bottom = 1073.0
+script = ExtResource("1_ksk5s")
+all_passives = Array[ExtResource("2_aq8bp")]([ExtResource("3_er761"), ExtResource("4_kbv4l"), ExtResource("5_krx2x"), ExtResource("6_bc3ow"), ExtResource("7_er761")])
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=948298562]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=217727700]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Texture" type="TextureRect" parent="MarginContainer/VBoxContainer" unique_id=797730619]
+custom_maximum_size = Vector2(-1, 128)
+layout_mode = 2
+texture = ExtResource("1_hrqgl")
+expand_mode = 5
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=71449391]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=12491433]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 20
+text = "Nome da passiva"
+text_overrun_behavior = 3
+
+[node name="Description" type="Label" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=1971700188]
+custom_minimum_size = Vector2(216, 168)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_constants/line_spacing = -1
+theme_override_font_sizes/font_size = 12
+text = "Descrição da arma"
+autowrap_mode = 1
+text_overrun_behavior = 3
+
+[node name="Button" type="Button" parent="." unique_id=1408389759]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5yk5c")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_vjo1f")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_lbc7f")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_6khxu")
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

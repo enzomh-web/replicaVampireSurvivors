@@ -8,6 +8,7 @@ extends CanvasLayer
 @onready var level_label := %Level
 @onready var minute_label := %Minute
 @onready var second_label := %Second
+@onready var level_up_card := %LevelUPCard
 
 func _ready() -> void:
 	player.health_changed.connect(update_health)
@@ -29,6 +30,8 @@ func update_xp(current: float, required: float) -> void:
 	xp_bar.value = current
 	
 func update_level(new_lvl: int) -> void:
+	if new_lvl > 1:
+		level_up_card.game_pause()
 	level_label.text = "Lvl %d" % new_lvl
 
 func update_time(new_minute: int, new_second: int) -> void:

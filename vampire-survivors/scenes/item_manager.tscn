@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bvfiepqergo04"]
+
+[ext_resource type="Script" uid="uid://dsmiw3e3oimwq" path="res://scripts/item_manager.gd" id="1_ftjvf"]
+
+[node name="ItemManager" type="Node2D" unique_id=1688436527]
+script = ExtResource("1_ftjvf")

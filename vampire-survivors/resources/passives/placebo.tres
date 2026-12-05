@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="PassiveData" format=3 uid="uid://bxpwfi0p0y86a"]
+
+[ext_resource type="Texture2D" uid="uid://olioc3mq3upw" path="res://assets/passives/Placebo.png" id="1_5dj5v"]
+[ext_resource type="Script" uid="uid://bshms7j0wdgub" path="res://resources/resources_scripts/PassiveData.gd" id="2_c6l6l"]
+
+[resource]
+script = ExtResource("2_c6l6l")
+icon = ExtResource("1_5dj5v")
+metadata/_custom_type_script = "uid://bshms7j0wdgub"

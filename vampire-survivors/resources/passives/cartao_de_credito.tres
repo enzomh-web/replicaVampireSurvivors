@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PassiveData" format=3 uid="uid://vvke6udi17la"]
+
+[ext_resource type="Texture2D" uid="uid://chbcnyfhmhwwv" path="res://assets/passives/CC.png" id="1_yuk3p"]
+[ext_resource type="Script" uid="uid://bshms7j0wdgub" path="res://resources/resources_scripts/PassiveData.gd" id="2_eonan"]
+
+[resource]
+script = ExtResource("2_eonan")
+name = "Cartão de crédito"
+icon = ExtResource("1_yuk3p")
+description = "Te dá a sensação de segurança, mas, quando você mais precisa, ele te deixa na mão"
+metadata/_custom_type_script = "uid://bshms7j0wdgub"

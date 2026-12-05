@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="PassiveData" format=3 uid="uid://bypvn01gtrjyo"]
+
+[ext_resource type="Texture2D" uid="uid://cr4p6d683jv64" path="res://assets/passives/Boia.png" id="1_55wux"]
+[ext_resource type="Script" uid="uid://qgehmj8gi6cp" path="res://resources/resources_scripts/ItemLevel.gd" id="1_oocpj"]
+[ext_resource type="Script" uid="uid://bshms7j0wdgub" path="res://resources/resources_scripts/PassiveData.gd" id="2_qbox6"]
+[ext_resource type="Script" uid="uid://dcu4vetg23am3" path="res://scripts/passives effects/life_buoy.gd" id="3_vmedd"]
+
+[sub_resource type="Resource" id="Resource_55wux"]
+script = ExtResource("1_oocpj")
+params = {
+"revive_pct": 0.5,
+"revives": 1.0
+}
+description = "Te ressuscita, porém com 50% de vida"
+metadata/_custom_type_script = "uid://qgehmj8gi6cp"
+
+[resource]
+script = ExtResource("2_qbox6")
+name = "Boia salva-vidas"
+icon = ExtResource("1_55wux")
+max_levels = 1
+levels = Array[ExtResource("1_oocpj")]([SubResource("Resource_55wux")])
+own_script = ExtResource("3_vmedd")
+metadata/_custom_type_script = "uid://bshms7j0wdgub"
